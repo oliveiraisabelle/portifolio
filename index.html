@@ -57,7 +57,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .lua{display:block}.sol{display:none}
 [data-tema="escuro"] .lua{display:none}[data-tema="escuro"] .sol{display:block}
 
-main{padding:44px 48px 64px;max-width:1120px;width:100%}
+main{padding:44px clamp(32px,3.6vw,80px) 64px;max-width:2200px;width:100%}
 .js .view:not(.ativa){display:none}
 .view+.view{margin-top:72px}.js .view+.view{margin-top:0}
 .bloco{margin-top:40px}
@@ -106,6 +106,27 @@ figcaption{color:var(--sec);font-size:.98rem;margin-top:8px}
 .linhas dt{font-weight:600}
 .link{display:inline-block;margin-top:24px;border:1px solid var(--vivo);border-radius:4px;padding:11px 18px;font-weight:500;text-decoration:none}
 .link:hover{background:var(--equip)}
+
+/* Computador: letra cresce aos poucos com a tela */
+@media (min-width:1400px){html{font-size:clamp(16px,calc(9px + .5vw),21px)}.app{grid-template-columns:15rem minmax(0,1fr)}h1{max-width:none}.sub{max-width:52em}}
+/* Tela larga: simulação e projetos lado a lado, listas em duas colunas */
+@media (min-width:1500px){
+  .js #inicio.ativa{display:grid;grid-template-columns:minmax(0,2.5fr) minmax(0,1fr);column-gap:clamp(36px,3vw,64px);grid-template-rows:auto auto 1fr auto;min-height:min(calc(100vh - 108px),52rem)}
+  #inicio>h1,#inicio>.sub{grid-column:1/-1}
+  #inicio>.demo,#inicio>.nota{grid-column:1}
+  #inicio>.demo{display:flex;flex-direction:column}
+  #inicio>.demo .demo-corpo{flex:1;grid-template-columns:minmax(0,1fr);grid-template-rows:1fr auto;gap:12px}
+  .demo-corpo>div:first-child svg{height:clamp(220px,38vh,500px)}
+  .demo-corpo>div:last-child{display:grid;grid-template:"l t" auto "b t" auto/auto minmax(0,1fr);gap:16px 40px;align-items:center}
+  .leituras{grid-area:l;max-width:none}.botoes{grid-area:b;flex-wrap:nowrap}.botoes button{white-space:nowrap}
+  .demo svg.tendencia{grid-area:t;height:clamp(110px,16vh,220px);margin:0}
+  #inicio>.bloco{grid-column:2;grid-row:3;margin-top:30px;display:flex;flex-direction:column}
+  #inicio .rede{flex:1;grid-auto-rows:1fr;grid-template-columns:minmax(0,1fr);gap:14px;padding:0 0 0 28px}
+  #inicio .rede::before{left:5px;top:0;bottom:0;right:auto;width:2px;height:auto}
+  #inicio .rede li::before{left:-22px;top:26px;width:22px;height:2px}
+  #inicio .rede li::after{left:-28px;top:21px}
+  .linhas{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(40px,4vw,80px);display:grid}
+}
 
 /* Desenhos */
 .l,.e,.d,.a{stroke:var(--linha);stroke-width:3;fill:none;stroke-linejoin:round;stroke-linecap:round}
