@@ -1,0 +1,76 @@
+/*
+  CORES DO SITE
+  Este é o único arquivo que você precisa mexer para mudar cores.
+
+  - Cada cor tem um nome (por exemplo --cor-destaque) e um código (#1f5f9e).
+  - Troque só o código. O nome é usado no estilo.css, então não mude.
+  - Existem dois blocos: modo claro e modo escuro. Ao trocar uma cor em um,
+    confira se ela também precisa mudar no outro.
+  - Para escolher um código, pesquise "color picker" no Google.
+*/
+
+/* ---------- MODO CLARO ---------- */
+:root {
+  /* Fundo da página */
+  --cor-fundo: #fafafa;
+
+  /* Fundo dos cartões e dos quadros */
+  --cor-cartao: #ffffff;
+
+  /* Fundo de botão ao passar o mouse e parte de dentro dos desenhos */
+  --cor-preenchimento: #f0f1f1;
+
+  /* Linhas dos desenhos e linha que liga os projetos */
+  --cor-linha: #73787c;
+
+  /* Texto principal */
+  --cor-texto: #1a1b1c;
+
+  /* Texto secundário: descrições e menu */
+  --cor-texto-suave: #5c6064;
+
+  /* Bordas finas e divisórias */
+  --cor-borda: #dcdee0;
+
+  /* Destaque: links, bolinhas dos projetos e item ativo do menu */
+  --cor-destaque: #1f5f9e;
+
+  /* Falha nos desenhos (só no padrão de óleo e gás) */
+  --cor-alarme: #b8420a;
+
+  /* Avisa o navegador para usar barras de rolagem e campos neste modo */
+  color-scheme: light;
+}
+
+/* ---------- MODO ESCURO ---------- */
+:root[data-tema="escuro"] {
+  /* Fundo da página */
+  --cor-fundo: #161718;
+
+  /* Fundo dos cartões e dos quadros */
+  --cor-cartao: #1d1e20;
+
+  /* Fundo de botão ao passar o mouse e parte de dentro dos desenhos */
+  --cor-preenchimento: #26282a;
+
+  /* Linhas dos desenhos e linha que liga os projetos */
+  --cor-linha: #85898d;
+
+  /* Texto principal */
+  --cor-texto: #ecedee;
+
+  /* Texto secundário: descrições e menu */
+  --cor-texto-suave: #a6a9ad;
+
+  /* Bordas finas e divisórias */
+  --cor-borda: #333538;
+
+  /* Destaque: links, bolinhas dos projetos e item ativo do menu */
+  --cor-destaque: #7fb2e5;
+
+  /* Falha nos desenhos (só no padrão de óleo e gás) */
+  --cor-alarme: #f0894e;
+
+  /* Avisa o navegador para usar barras de rolagem e campos neste modo */
+  color-scheme: dark;
+}
