@@ -62,23 +62,7 @@ main{padding:44px clamp(32px,3.6vw,80px) 64px;max-width:2200px;width:100%}
 .view+.view{margin-top:72px}.js .view+.view{margin-top:0}
 .bloco{margin-top:40px}
 
-/* Simulação */
-.demo{margin-top:30px;background:var(--painel);border:1px solid var(--borda);border-radius:6px}
-.demo-topo{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 20px;padding:14px 24px 0}
-.demo-topo strong{font-weight:600}
-.estado{color:var(--sec)}
-.estado.alarme{background:var(--alarme);color:var(--bg);font-weight:600;padding:0 10px;border-radius:3px}
-.demo-corpo{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;align-items:center;padding:10px 24px 22px}
-.demo svg,figure svg{display:block;width:100%;height:auto}
-.leituras{display:flex;justify-content:space-between;gap:12px;max-width:330px}
-.leituras dt{font-size:.95rem;color:var(--sec)}
-.leituras dd{font-size:1.5rem;line-height:1.25;font-weight:600;color:var(--vivo);font-variant-numeric:tabular-nums;white-space:nowrap}
-.demo svg.tendencia{height:96px;margin:10px 0 14px}
-.botoes{display:flex;flex-wrap:wrap;gap:8px}
-.botoes button{border:1px solid var(--linha);border-radius:4px;min-height:44px;padding:0 13px;font-weight:500}
-.botoes button:hover{background:var(--equip)}
-.botoes button:disabled{opacity:.45;cursor:default}
-.nota{color:var(--sec);font-size:.98rem;margin-top:10px}
+figure svg{display:block;width:100%;height:auto}
 
 /* Projetos ligados em rede */
 .rede{list-style:none;margin-top:18px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;position:relative;padding-top:26px}
@@ -90,6 +74,12 @@ main{padding:44px clamp(32px,3.6vw,80px) 64px;max-width:2200px;width:100%}
 .rede a:hover{border-color:var(--vivo)}
 .rede strong{display:block;font-weight:600;font-size:1.1rem;line-height:1.3}
 .rede span{display:block;color:var(--sec);line-height:1.4;margin-top:4px}
+
+.rede .eq{color:var(--tinta);font-weight:500;margin-top:12px}
+.tres{margin-top:16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px}
+.tres>div{border-top:1px solid var(--borda);padding:14px 0}
+.tres dt{font-weight:600}.tres dd{color:var(--sec)}
+.mais{margin-top:14px}
 
 .volta{margin-bottom:14px}
 .detalhe{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px;margin-top:30px}
@@ -109,22 +99,8 @@ figcaption{color:var(--sec);font-size:.98rem;margin-top:8px}
 
 /* Computador: letra cresce aos poucos com a tela */
 @media (min-width:1400px){html{font-size:clamp(16px,calc(9px + .5vw),21px)}.app{grid-template-columns:15rem minmax(0,1fr)}h1{max-width:none}.sub{max-width:52em}}
-/* Tela larga: simulação e projetos lado a lado, listas em duas colunas */
+/* Tela larga: listas em duas colunas */
 @media (min-width:1500px){
-  .js #inicio.ativa{display:grid;grid-template-columns:minmax(0,2.5fr) minmax(0,1fr);column-gap:clamp(36px,3vw,64px);grid-template-rows:auto auto 1fr auto;min-height:min(calc(100vh - 108px),52rem)}
-  #inicio>h1,#inicio>.sub{grid-column:1/-1}
-  #inicio>.demo,#inicio>.nota{grid-column:1}
-  #inicio>.demo{display:flex;flex-direction:column}
-  #inicio>.demo .demo-corpo{flex:1;grid-template-columns:minmax(0,1fr);grid-template-rows:1fr auto;gap:12px}
-  .demo-corpo>div:first-child svg{height:clamp(220px,38vh,500px)}
-  .demo-corpo>div:last-child{display:grid;grid-template:"l t" auto "b t" auto/auto minmax(0,1fr);gap:16px 40px;align-items:center}
-  .leituras{grid-area:l;max-width:none}.botoes{grid-area:b;flex-wrap:nowrap}.botoes button{white-space:nowrap}
-  .demo svg.tendencia{grid-area:t;height:clamp(110px,16vh,220px);margin:0}
-  #inicio>.bloco{grid-column:2;grid-row:3;margin-top:30px;display:flex;flex-direction:column}
-  #inicio .rede{flex:1;grid-auto-rows:1fr;grid-template-columns:minmax(0,1fr);gap:14px;padding:0 0 0 28px}
-  #inicio .rede::before{left:5px;top:0;bottom:0;right:auto;width:2px;height:auto}
-  #inicio .rede li::before{left:-22px;top:26px;width:22px;height:2px}
-  #inicio .rede li::after{left:-28px;top:21px}
   .linhas{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(40px,4vw,80px);display:grid}
 }
 
@@ -134,11 +110,7 @@ figcaption{color:var(--sec);font-size:.98rem;margin-top:8px}
 main svg text{font:500 20px Barlow,Arial,sans-serif;fill:var(--tinta)}
 main svg text.v{fill:var(--vivo);font-weight:600;font-variant-numeric:tabular-nums}
 main svg text.g{font-size:32px}
-.pas{transform-box:view-box;transform-origin:306px 125px;animation:gira 1.6s linear infinite}
-@keyframes gira{to{transform:rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){.pas{animation:none}}
-
-@media (max-width:1080px){.rede{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:22px}.rede li:nth-child(n+3)::before,.rede li:nth-child(n+3)::after{display:none}.demo-corpo,.detalhe{grid-template-columns:minmax(0,1fr);gap:20px}}
+@media (max-width:1080px){.rede{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:22px}.rede li:nth-child(n+3)::before,.rede li:nth-child(n+3)::after{display:none}.detalhe{grid-template-columns:minmax(0,1fr);gap:20px}}
 @media (max-width:760px){
   .app{display:block}
   .lado{position:static;height:auto;border:0;padding:10px 12px 0 20px;flex-direction:row;align-items:center;justify-content:space-between}
@@ -149,13 +121,12 @@ main svg text.g{font-size:32px}
   .menu .ic{display:block}
   main{padding:22px 20px 104px}
   h1{font-size:1.95rem}.sub{font-size:1.1rem}
-  .demo{margin-top:22px}.demo-topo{padding:12px 16px 0}.demo-corpo{padding:8px 16px 16px}
   main svg text{font-size:23px}
   .rede{grid-template-columns:minmax(0,1fr);gap:12px;padding:0 0 0 28px}
   .rede::before{left:5px;top:0;bottom:0;right:auto;width:2px;height:auto}
   .rede li:nth-child(n)::before{display:block;left:-22px;top:26px;width:22px;height:2px}
   .rede li:nth-child(n)::after{display:block;left:-28px;top:21px}
-  .linhas>div{grid-template-columns:minmax(0,1fr)}
+  .linhas>div,.tres{grid-template-columns:minmax(0,1fr)}
 }
 </style>
 </head>
@@ -177,55 +148,20 @@ main svg text.g{font-size:32px}
 <section class="view" id="inicio" data-menu="inicio">
   <h1 tabindex="-1" data-en="PLC programmer and SCADA developer">Programadora de CLP e desenvolvedora de supervisórios</h1>
   <p class="sub" data-en="Industrial automation professional. I work with Rockwell, Siemens and Elipse E3.">Profissional da área de automação industrial. Trabalho com Rockwell, Siemens e Elipse E3.</p>
-  <section class="demo" aria-label="Simulação de controle de temperatura" data-en-label="Temperature control simulation">
-    <div class="demo-topo"><strong data-en="Room air conditioning with PI control">Climatização de sala com controle PI</strong><span class="estado" id="estado" role="status">Operação normal</span></div>
-    <div class="demo-corpo">
-      <div><svg viewBox="0 0 640 262" role="img" aria-label="Ar passa por filtro, serpentina de água gelada e ventilador até a sala" data-en-label="Air flows through a filter, chilled water coil and fan into the room">
-        <path class="e" d="M20 88H440V162H20Z"/>
-        <path class="l" d="M84 88l12 12-12 12 12 13-12 12 12 12-12 13M102 88l12 12-12 12 12 13-12 12 12 12-12 13"/>
-        <path class="l" d="M182 88V162M196 88V162M210 88V162"/>
-        <path class="l" d="M196 162V196M196 222V250"/>
-        <path id="valv" class="e" d="M180 196H212L180 222H212Z"/>
-        <circle class="e" cx="306" cy="125" r="31"/>
-        <g class="pas"><path class="d" d="M306 125c-4-12-2-20 6-26 5 9 3 18-6 26ZM306 125c12 3 18 9 19 19-10 0-17-7-19-19ZM306 125c-8 9-16 11-25 7 5-9 14-12 25-7Z"/></g>
-        <path class="l" d="M36 125h30M56 116l10 9-10 9M372 125h42M404 116l10 9-10 9"/>
-        <path class="e" d="M440 44H622V218H440Z"/>
-        <path d="M440 90V160" stroke="var(--equip)" stroke-width="5"/>
-        <path d="M622 132V214" stroke="var(--painel)" stroke-width="6"/>
-        <path id="porta" class="l" style="stroke-width:6;stroke-linecap:butt" d="M622 130V216"/>
-        <text x="98" y="74" text-anchor="middle" data-en="Filter">Filtro</text>
-        <text x="196" y="74" text-anchor="middle" data-en="Coil">Serpentina</text>
-        <text x="312" y="74" text-anchor="middle" data-en="Fan">Ventilador</text>
-        <text x="531" y="82" text-anchor="middle" data-en="Room">Sala</text>
-        <text class="v g" id="svgT" x="531" y="140" text-anchor="middle" data-en="22.0 °C">22,0 °C</text>
-        <text class="v" id="svgV" x="226" y="216">50%</text>
-      </svg></div>
-      <div>
-        <dl class="leituras">
-          <div><dt data-en="Temperature">Temperatura</dt><dd id="pv">22,0 °C</dd></div>
-          <div><dt>Setpoint</dt><dd id="sp">22,0 °C</dd></div>
-          <div><dt data-en="Valve">Válvula</dt><dd id="mv">50%</dd></div>
-        </dl>
-        <svg class="tendencia" viewBox="0 0 300 100" preserveAspectRatio="none" role="img" aria-label="Tendência da temperatura e do setpoint" data-en-label="Temperature and setpoint trend">
-          <polyline id="tSP" fill="none" stroke="var(--linha)" stroke-width="1.5" stroke-dasharray="5 4" vector-effect="non-scaling-stroke"/>
-          <polyline id="tPV" fill="none" stroke="var(--vivo)" stroke-width="2.5" vector-effect="non-scaling-stroke"/>
-        </svg>
-        <div class="botoes">
-          <button type="button" id="menos" data-en="Lower setpoint">Baixar setpoint</button>
-          <button type="button" id="mais" data-en="Raise setpoint">Subir setpoint</button>
-          <button type="button" id="btnPorta">Abrir a porta</button>
-        </div>
-      </div>
-    </div>
-  </section>
-  <p class="nota" data-en="Simulation made for this portfolio, with fictitious data. Use the buttons to test the control.">Simulação feita para o portfólio, com dados fictícios. Use os botões para testar o controle.</p>
-  <div class="bloco"><h2 data-en="Projects">Projetos</h2><ul class="rede"><li><a href="#hvac-farmaceutica"><strong data-en="Pharmaceutical HVAC">HVAC farmacêutico</strong><span data-en="Temperature, humidity and room pressure">Temperatura, umidade e pressão entre salas</span></a></li><li><a href="#celula-automotiva"><strong data-en="Automotive cell">Célula automotiva</strong><span data-en="Laser marking, servo and SQL traceability">Gravação a laser, servo e rastreabilidade em SQL</span></a></li><li><a href="#cabine-pintura"><strong data-en="Paint booth">Cabine de pintura</strong><span data-en="Temperature and humidity PID loops">Malhas PID de temperatura e umidade</span></a></li><li><a href="#padrao-oleo-gas"><strong data-en="Oil and gas standard">Padrão para óleo e gás</strong><span data-en="Standard blocks and screens">Padronização de blocos e telas</span></a></li></ul></div>
+  <div class="bloco"><h2 data-en="Projects">Projetos</h2><ul class="rede"><li><a href="#hvac-farmaceutica"><strong data-en="Pharmaceutical HVAC">HVAC farmacêutico</strong><span data-en="Temperature, humidity and room pressure">Temperatura, umidade e pressão entre salas</span><span class="eq">Siemens, Elipse</span></a></li><li><a href="#celula-automotiva"><strong data-en="Automotive cell">Célula automotiva</strong><span data-en="Laser marking, servo and SQL traceability">Gravação a laser, servo e rastreabilidade em SQL</span><span class="eq">CompactLogix, FactoryTalk View SE</span></a></li><li><a href="#cabine-pintura"><strong data-en="Paint booth">Cabine de pintura</strong><span data-en="Temperature and humidity PID loops">Malhas PID de temperatura e umidade</span><span class="eq">Micro850, PanelView 800</span></a></li><li><a href="#padrao-oleo-gas"><strong data-en="Oil and gas standard">Padrão para óleo e gás</strong><span data-en="Standard blocks and screens">Padronização de blocos e telas</span><span class="eq">Rockwell, FactoryTalk View</span></a></li></ul></div>
+  <div class="bloco"><h2 data-en="What I work with">Com o que trabalho</h2>
+  <dl class="tres">
+    <div><dt data-en="PLC">CLP</dt><dd data-en="Rockwell and Siemens">Rockwell e Siemens</dd></div>
+    <div><dt data-en="SCADA and HMI">Supervisório e IHM</dt><dd data-en="Elipse E3, FactoryTalk View and WinCC">Elipse E3, FactoryTalk View e WinCC</dd></div>
+    <div><dt data-en="Networks and integration">Redes e integração</dt><dd data-en="EtherNet/IP and SQL databases">EtherNet/IP e banco de dados SQL</dd></div>
+  </dl>
+  <p class="mais"><a href="#ferramentas" data-en="See all tools">Ver todas as ferramentas</a></p></div>
 </section>
 
 <section class="view" id="projetos" data-menu="projetos">
   <h1 tabindex="-1" data-en="Projects">Projetos</h1>
   <p class="sub" data-en="PLC and SCADA projects I have worked on. Names are generic.">Projetos de CLP e supervisório em que trabalhei. Os nomes são genéricos.</p>
-  <ul class="rede"><li><a href="#hvac-farmaceutica"><strong data-en="Pharmaceutical HVAC">HVAC farmacêutico</strong><span data-en="Temperature, humidity and room pressure">Temperatura, umidade e pressão entre salas</span></a></li><li><a href="#celula-automotiva"><strong data-en="Automotive cell">Célula automotiva</strong><span data-en="Laser marking, servo and SQL traceability">Gravação a laser, servo e rastreabilidade em SQL</span></a></li><li><a href="#cabine-pintura"><strong data-en="Paint booth">Cabine de pintura</strong><span data-en="Temperature and humidity PID loops">Malhas PID de temperatura e umidade</span></a></li><li><a href="#padrao-oleo-gas"><strong data-en="Oil and gas standard">Padrão para óleo e gás</strong><span data-en="Standard blocks and screens">Padronização de blocos e telas</span></a></li></ul>
+  <ul class="rede"><li><a href="#hvac-farmaceutica"><strong data-en="Pharmaceutical HVAC">HVAC farmacêutico</strong><span data-en="Temperature, humidity and room pressure">Temperatura, umidade e pressão entre salas</span><span class="eq">Siemens, Elipse</span></a></li><li><a href="#celula-automotiva"><strong data-en="Automotive cell">Célula automotiva</strong><span data-en="Laser marking, servo and SQL traceability">Gravação a laser, servo e rastreabilidade em SQL</span><span class="eq">CompactLogix, FactoryTalk View SE</span></a></li><li><a href="#cabine-pintura"><strong data-en="Paint booth">Cabine de pintura</strong><span data-en="Temperature and humidity PID loops">Malhas PID de temperatura e umidade</span><span class="eq">Micro850, PanelView 800</span></a></li><li><a href="#padrao-oleo-gas"><strong data-en="Oil and gas standard">Padrão para óleo e gás</strong><span data-en="Standard blocks and screens">Padronização de blocos e telas</span><span class="eq">Rockwell, FactoryTalk View</span></a></li></ul>
   <div class="bloco"><h2 data-en="Other work">Outros trabalhos</h2>
   <dl class="linhas"><div><dt data-en="Chilled water plant">Central de água gelada</dt><dd data-en="PID in function block diagram (FBD) on CompactLogix">PID em diagrama de blocos (FBD) no CompactLogix</dd></div><div><dt data-en="Cold rooms">Câmaras frias</dt><dd data-en="MicroLogix 1400 with SCADA">MicroLogix 1400 com supervisório</dd></div><div><dt data-en="Corn dryers">Secadores de milho</dt><dd data-en="Automation for agribusiness">Automação para o agronegócio</dd></div><div><dt data-en="Industrial networks">Redes industriais</dt><dd data-en="Stratix switch configuration and mapping of communication between PLCs for a network migration">Configuração de switches Stratix e levantamento da comunicação entre CLPs para migração de rede</dd></div></dl></div>
 </section>
@@ -437,57 +373,6 @@ document.querySelectorAll("[data-prints]").forEach(async fig => {
   aoTrocar.push(legenda);
   legenda();
 });
-
-/* Simulação: sala de primeira ordem + controlador PI na válvula de água gelada */
-(() => {
-  const DT = 0.1, KP = 0.12, KI = 0.03, SPMIN = 20, SPMAX = 25, DESVIO = 1;
-  let T = 22, sp = 22, integral = 0.5, valvula = 0.5, porta = false, alarme = false, passo = 0;
-  const hist = Array.from({length: 150}, () => [22, 22]);
-  const num = v => v.toFixed(1).replace(".", tr(",", ".")) + " °C";
-
-  function calcula() {
-    const erro = T - sp;
-    const saida = KP * erro + integral;
-    if ((saida < 1 || erro < 0) && (saida > 0 || erro > 0)) integral += KI * erro * DT;
-    valvula += (Math.min(1, Math.max(0, saida)) - valvula) * DT / 0.8;
-    T += ((porta ? 36 : 30) - 16 * valvula - T) / 8 * DT;
-    const d = Math.abs(T - sp);
-    alarme = alarme ? d > DESVIO * 0.7 : d > DESVIO;
-  }
-  const linha = k => hist.map((h, i) => (i * 300 / 149).toFixed(1) + "," + (100 - (h[k] - 18) * 10).toFixed(1)).join(" ");
-
-  function desenha() {
-    const pct = Math.round(valvula * 100) + "%";
-    $("pv").textContent = $("svgT").textContent = num(T);
-    $("sp").textContent = num(sp);
-    $("mv").textContent = $("svgV").textContent = pct;
-    $("tPV").setAttribute("points", linha(0));
-    $("tSP").setAttribute("points", linha(1));
-    const msg = !alarme ? tr("Operação normal", "Normal operation") : T > sp ? tr("Temperatura alta", "High temperature") : tr("Temperatura baixa", "Low temperature");
-    if ($("estado").textContent !== msg) {
-      $("estado").textContent = msg;
-      $("estado").classList.toggle("alarme", alarme);
-    }
-    $("menos").disabled = sp <= SPMIN;
-    $("mais").disabled = sp >= SPMAX;
-  }
-  setInterval(() => {
-    if (document.hidden) return;
-    calcula();
-    if (++passo % 2 === 0) { hist.push([T, sp]); hist.shift(); desenha(); }
-  }, 100);
-
-  $("menos").onclick = () => { sp = Math.max(SPMIN, sp - 0.5); desenha(); };
-  $("mais").onclick = () => { sp = Math.min(SPMAX, sp + 0.5); desenha(); };
-  $("btnPorta").onclick = () => {
-    porta = !porta;
-    $("porta").setAttribute("d", porta ? "M622 216L566 166" : "M622 130V216");
-    rotuloPorta();
-  };
-  const rotuloPorta = () => $("btnPorta").textContent = porta ? tr("Fechar a porta", "Close the door") : tr("Abrir a porta", "Open the door");
-  aoTrocar.push(desenha, rotuloPorta);
-  desenha();
-})();
 
 /* Idioma inicial: o do link, depois a última escolha, depois o do navegador */
 (() => {
