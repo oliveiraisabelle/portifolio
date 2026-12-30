@@ -410,8 +410,8 @@
         <section class="view" id="ferramentas" data-menu="ferramentas">
           <h1 tabindex="-1" data-en="Tools">Ferramentas</h1>
           <!--
-            Cada ferramenta tem o nome e o fabricante em cima e o ícone embaixo.
-            O fabricante fica dentro do <span> do nome. O hífen é colocado pelo CSS.
+            Cada ferramenta tem o nome em cima (<h3>) e o ícone embaixo.
+            O aria-label é o nome completo, que aparece ao passar o mouse ou tocar no ícone.
             Os ícones ficam na pasta img/ferramentas.
             Para trocar, salve a imagem na pasta e mude o nome do arquivo no src.
             Se faltar um ícone, use <span>Nome do fabricante</span> no lugar do <img>.
@@ -421,24 +421,32 @@
               <h2 data-en="PLC programming">Programação de CLP</h2>
               <ul class="programas">
                 <li>
-                  <h3>Studio 5000 <span>Rockwell</span></h3>
-                  <div class="icone"><img src="img/ferramentas/studio-5000.png" alt="" /></div>
+                  <h3>Studio 5000</h3>
+                  <button type="button" class="icone" aria-label="Studio 5000 - Rockwell">
+                    <img src="img/ferramentas/studio-5000.png" alt="" />
+                  </button>
                 </li>
                 <li>
-                  <h3>RSLogix 5000 <span>Rockwell</span></h3>
-                  <div class="icone"><img src="img/ferramentas/rslogix-5000.png" alt="" /></div>
+                  <h3>RSLogix 5000</h3>
+                  <button type="button" class="icone" aria-label="RSLogix 5000 - Rockwell">
+                    <img src="img/ferramentas/rslogix-5000.png" alt="" />
+                  </button>
                 </li>
                 <li>
-                  <h3>RSLogix 500 <span>Rockwell</span></h3>
-                  <div class="icone"><img src="img/ferramentas/rslogix-500.png" alt="" /></div>
+                  <h3>RSLogix 500</h3>
+                  <button type="button" class="icone" aria-label="RSLogix 500 - Rockwell">
+                    <img src="img/ferramentas/rslogix-500.png" alt="" />
+                  </button>
                 </li>
                 <li>
-                  <h3>CCW <span>Rockwell</span></h3>
-                  <div class="icone"><img src="img/ferramentas/ccw.png" alt="" /></div>
+                  <h3>CCW</h3>
+                  <button type="button" class="icone" aria-label="Connected Components Workbench - Rockwell">
+                    <img src="img/ferramentas/ccw.png" alt="" />
+                  </button>
                 </li>
                 <li>
-                  <h3>TIA Portal <span>Siemens</span></h3>
-                  <div class="icone"><img src="img/ferramentas/tia-portal.svg" alt="" /></div>
+                  <h3>TIA Portal</h3>
+                  <button type="button" class="icone" aria-label="TIA Portal - Siemens"><img src="img/ferramentas/tia-portal.svg" alt="" /></button>
                 </li>
               </ul>
             </div>
@@ -446,16 +454,31 @@
               <h2 data-en="SCADA and HMI">Supervisório e IHM</h2>
               <ul class="programas">
                 <li>
-                  <h3>Elipse E3 <span>Elipse Software</span></h3>
-                  <div class="icone"><img src="img/ferramentas/elipse-e3.png" alt="" /></div>
+                  <h3>Elipse E3</h3>
+                  <button type="button" class="icone" aria-label="Elipse E3 - Elipse Software">
+                    <img src="img/ferramentas/elipse-e3.png" alt="" />
+                  </button>
                 </li>
                 <li>
-                  <h3>FactoryTalk View SE/ME <span>Rockwell</span></h3>
-                  <div class="icone"><img src="img/ferramentas/factorytalk-view.png" alt="" /></div>
+                  <h3>FactoryTalk View SE/ME</h3>
+                  <button type="button" class="icone" aria-label="FactoryTalk View SE/ME - Rockwell">
+                    <img src="img/ferramentas/factorytalk-view.png" alt="" />
+                  </button>
                 </li>
                 <li>
-                  <h3>WinCC <span>Siemens</span></h3>
-                  <div class="icone"><img src="img/ferramentas/wincc.png" alt="" /></div>
+                  <h3>WinCC</h3>
+                  <button type="button" class="icone" aria-label="WinCC - Siemens"><img src="img/ferramentas/wincc.png" alt="" /></button>
+                </li>
+              </ul>
+            </div>
+            <div class="grupo">
+              <h2 data-en="Database">Banco de dados</h2>
+              <ul class="programas">
+                <li>
+                  <h3>SQL Server</h3>
+                  <button type="button" class="icone" aria-label="SQL Server Management Studio - Microsoft">
+                    <img src="img/ferramentas/sql-server.svg" alt="" />
+                  </button>
                 </li>
               </ul>
             </div>
@@ -463,12 +486,16 @@
               <h2 data-en="Equipment">Equipamentos</h2>
               <ul class="programas">
                 <li>
-                  <h3>Automation Suite <span>Festo</span></h3>
-                  <div class="icone"><img src="img/ferramentas/festo-automation-suite.svg" alt="" /></div>
+                  <h3>Automation Suite</h3>
+                  <button type="button" class="icone" aria-label="Automation Suite - Festo">
+                    <img src="img/ferramentas/festo-automation-suite.svg" alt="" />
+                  </button>
                 </li>
                 <li>
-                  <h3>Marking Builder Plus <span>Keyence</span></h3>
-                  <div class="icone"><img src="img/ferramentas/marking-builder-plus.png" alt="" /></div>
+                  <h3>Marking Builder Plus</h3>
+                  <button type="button" class="icone" aria-label="Marking Builder Plus - Keyence">
+                    <img src="img/ferramentas/marking-builder-plus.png" alt="" />
+                  </button>
                 </li>
               </ul>
             </div>
@@ -479,8 +506,8 @@
               <dd data-en="Ladder, FBD, structured text, VBScript">Ladder, FBD, texto estruturado, VBScript</dd>
             </div>
             <div>
-              <dt data-en="Networks and integration">Redes e integração</dt>
-              <dd data-en="EtherNet/IP, Stratix switches, SQL databases">EtherNet/IP, switches Stratix, banco de dados SQL</dd>
+              <dt data-en="Networks">Redes</dt>
+              <dd data-en="EtherNet/IP, Stratix switches">EtherNet/IP, switches Stratix</dd>
             </div>
           </dl>
         </section>

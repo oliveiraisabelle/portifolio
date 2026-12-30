@@ -65,6 +65,7 @@ O site encontra o print sozinho. Para mais imagens do mesmo projeto, use `-2` e 
 1. Salve a imagem em `img/ferramentas`, de preferência `.png` ou `.svg` com fundo transparente.
 2. No `index.html`, procure a ferramenta na parte **4. FERRAMENTAS**.
 3. Troque o nome do arquivo em `src="img/ferramentas/..."` pelo da sua imagem.
+4. O nome completo, que aparece ao passar o mouse ou tocar no ícone, fica no `aria-label`.
 
 Os logos são marcas dos fabricantes e aparecem só para identificar as ferramentas.
 

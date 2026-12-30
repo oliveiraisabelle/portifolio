@@ -4,7 +4,8 @@
     2. Troca de página
     3. Troca de idioma
     4. Prints dos projetos
-    5. Início: o que roda quando o site abre
+    5. Nome completo das ferramentas
+    6. Início: o que roda quando o site abre
 
   Os textos ficam no index.html. Aqui só há textos que mudam sozinhos.
   A variável "raiz" (a página inteira) vem do js/tema.js.
@@ -160,7 +161,18 @@ document.querySelectorAll("[data-prints]").forEach(async (figura) => {
   atualizaLegenda();
 });
 
-/* ---------- 5. INÍCIO ---------- */
+/* ---------- 5. NOME COMPLETO DAS FERRAMENTAS ---------- */
+
+// Quem mostra o nome é o CSS (.icone::after). Aqui só garante que o toque
+// abre o nome em todos os celulares e que a tecla Esc fecha.
+document.querySelectorAll(".icone").forEach((icone) => {
+  icone.onclick = () => icone.focus();
+  icone.onkeydown = (tecla) => {
+    if (tecla.key === "Escape") icone.blur();
+  };
+});
+
+/* ---------- 6. INÍCIO ---------- */
 
 abrePagina();
 
