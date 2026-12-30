@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-28 -109 1000 1000">
+  <rect x="-28" y="-109" width="1000" height="1000" rx="70" fill="#f7f8fa"/>
+  <path d="M413 70L292 285L531 285Z" fill="#e0e5e9" stroke="#e0e5e9" stroke-width="2"/>
+  <path d="M413 70L652 70L531 285Z" fill="#aadaf3" stroke="#aadaf3" stroke-width="2"/>
+  <path d="M652 70L531 285L770 285Z" fill="#55b6e8" stroke="#55b6e8" stroke-width="2"/>
+  <path d="M292 285L173 497L412 497Z" fill="#8198a4" stroke="#8198a4" stroke-width="2"/>
+  <path d="M292 285L531 285L412 497Z" fill="#c2ccd2" stroke="#c2ccd2" stroke-width="2"/>
+  <path d="M531 285L770 285L652 497Z" fill="#0091dd" stroke="#0091dd" stroke-width="2"/>
+  <path d="M770 285L652 497L889 497Z" fill="#006193" stroke="#006193" stroke-width="2"/>
+  <path d="M173 497L55 712L292 712Z" fill="#003148" stroke="#003148" stroke-width="2"/>
+  <path d="M173 497L412 497L292 712Z" fill="#406477" stroke="#406477" stroke-width="2"/>
+  <path d="M412 497L652 497L532 712Z" fill="#363b3f" stroke="#363b3f" stroke-width="2"/>
+  <path d="M652 497L532 712L770 712Z" fill="#000000" stroke="#000000" stroke-width="2"/>
+  <path d="M652 497L889 497L770 712Z" fill="#003148" stroke="#003148" stroke-width="2"/>
+</svg>
