@@ -409,19 +409,79 @@
         <!-- ========== 4. FERRAMENTAS ========== -->
         <section class="view" id="ferramentas" data-menu="ferramentas">
           <h1 tabindex="-1" data-en="Tools">Ferramentas</h1>
+          <!--
+            Cada ferramenta tem o nome em cima e o ícone embaixo.
+            Os ícones ficam na pasta img/ferramentas.
+            Onde ainda não há ícone, aparece o nome do fabricante. Para trocar, salve a imagem
+            na pasta e substitua <span>...</span> por:
+              <img src="img/ferramentas/nome-do-arquivo.png" alt="" />
+          -->
+          <div class="grupos">
+            <div class="grupo">
+              <h2 data-en="PLC programming">Programação de CLP</h2>
+              <ul class="programas">
+                <li>
+                  <h3>Studio 5000</h3>
+                  <div class="icone"><img src="img/ferramentas/studio-5000.png" alt="" /></div>
+                </li>
+                <li>
+                  <h3>RSLogix 5000</h3>
+                  <div class="icone"><img src="img/ferramentas/rslogix.png" alt="" /></div>
+                </li>
+                <li>
+                  <h3>RSLogix 500</h3>
+                  <div class="icone"><img src="img/ferramentas/rslogix.png" alt="" /></div>
+                </li>
+                <li>
+                  <h3>CCW</h3>
+                  <div class="icone"><span>Rockwell</span></div>
+                </li>
+                <li>
+                  <h3>TIA Portal V18</h3>
+                  <div class="icone"><img src="img/ferramentas/tia-portal-v18.svg" alt="" /></div>
+                </li>
+                <li>
+                  <h3>SIMATIC</h3>
+                  <div class="icone"><span>Siemens</span></div>
+                </li>
+              </ul>
+            </div>
+            <div class="grupo grupo-4">
+              <h2 data-en="SCADA and HMI">Supervisório e IHM</h2>
+              <ul class="programas">
+                <li>
+                  <h3>Elipse E3</h3>
+                  <div class="icone"><img src="img/ferramentas/elipse-e3.png" alt="" /></div>
+                </li>
+                <li>
+                  <h3>FactoryTalk View SE</h3>
+                  <div class="icone"><img src="img/ferramentas/factorytalk.svg" alt="" /></div>
+                </li>
+                <li>
+                  <h3>FactoryTalk View ME</h3>
+                  <div class="icone"><img src="img/ferramentas/factorytalk.svg" alt="" /></div>
+                </li>
+                <li>
+                  <h3>WinCC</h3>
+                  <div class="icone"><span>Siemens</span></div>
+                </li>
+              </ul>
+            </div>
+            <div class="grupo grupo-2">
+              <h2 data-en="Equipment">Equipamentos</h2>
+              <ul class="programas">
+                <li>
+                  <h3>Servo drives</h3>
+                  <div class="icone"><img src="img/ferramentas/festo.svg" alt="Festo" /></div>
+                </li>
+                <li>
+                  <h3 data-en="Marker and reader">Gravador e leitor</h3>
+                  <div class="icone"><img src="img/ferramentas/keyence.svg" alt="Keyence" /></div>
+                </li>
+              </ul>
+            </div>
+          </div>
           <dl class="linhas">
-            <div>
-              <dt data-en="Rockwell PLCs">CLP Rockwell</dt>
-              <dd>Studio 5000, RSLogix 5000, RSLogix 500, CCW</dd>
-            </div>
-            <div>
-              <dt data-en="Siemens PLCs">CLP Siemens</dt>
-              <dd>TIA Portal, SIMATIC</dd>
-            </div>
-            <div>
-              <dt data-en="SCADA and HMI">Supervisório e IHM</dt>
-              <dd data-en="Elipse E3, FactoryTalk View SE and ME, WinCC">Elipse E3, FactoryTalk View SE e ME, WinCC</dd>
-            </div>
             <div>
               <dt data-en="Languages">Linguagens</dt>
               <dd data-en="Ladder, FBD, structured text, VBScript">Ladder, FBD, texto estruturado, VBScript</dd>
@@ -429,10 +489,6 @@
             <div>
               <dt data-en="Networks and integration">Redes e integração</dt>
               <dd data-en="EtherNet/IP, Stratix switches, SQL databases">EtherNet/IP, switches Stratix, banco de dados SQL</dd>
-            </div>
-            <div>
-              <dt data-en="Devices">Dispositivos</dt>
-              <dd data-en="Festo servo drives, Keyence laser marker and reader">Servo drives Festo, gravador e leitor Keyence</dd>
             </div>
           </dl>
         </section>

@@ -11,10 +11,11 @@
     6. Resumo "Com o que trabalho"
     7. Página de um projeto
     8. Listas (ferramentas, sobre, outros trabalhos)
-    9. Botão de contato
-   10. Telas grandes de computador
-   11. Desenhos dos projetos
-   12. Telas pequenas e celular
+    9. Ícones das ferramentas
+   10. Botão de contato
+   11. Telas grandes de computador
+   12. Desenhos dos projetos
+   13. Telas pequenas e celular
 */
 
 /* ==================================================
@@ -123,7 +124,7 @@ button {
 
 /* ==================================================
    3. MENU LATERAL
-   No celular ele vira a barra de baixo (veja a seção 12).
+   No celular ele vira a barra de baixo (veja a seção 13).
    ================================================== */
 /* Duas colunas: menu com 224px e o conteúdo com o resto */
 .app {
@@ -465,7 +466,73 @@ figcaption {
 }
 
 /* ==================================================
-   9. BOTÃO DE CONTATO
+   9. ÍCONES DAS FERRAMENTAS
+   Nome em cima, ícone embaixo.
+   ================================================== */
+/* Seis colunas: CLP usa as 6, supervisório usa 4 e equipamentos usa 2 */
+.grupos {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 34px 20px;
+}
+.grupo {
+  --colunas: 6;
+  grid-column: span var(--colunas);
+}
+.grupo-4 {
+  --colunas: 4;
+}
+.grupo-2 {
+  --colunas: 2;
+}
+.programas {
+  list-style: none;
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: repeat(var(--colunas), minmax(0, 1fr));
+  gap: 20px;
+}
+.programas li {
+  display: flex;
+  flex-direction: column;
+}
+.programas h3 {
+  margin: 0 0 8px;
+  font-size: 1.05rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+/* Fundo branco nos dois modos, porque alguns logos têm letra preta */
+.icone {
+  margin-top: auto;
+  height: 116px;
+  display: grid;
+  place-items: center;
+  background: #ffffff;
+  border: 1px solid var(--cor-borda);
+  border-radius: 6px;
+}
+.icone img {
+  height: 64px;
+  max-width: 78%;
+  object-fit: contain;
+}
+
+/* Espaço entre os ícones e a lista de linguagens e redes */
+.grupos + .linhas {
+  margin-top: 36px;
+}
+
+/* Nome do fabricante, onde ainda não há ícone */
+.icone span {
+  color: #5c6064;
+  font-weight: 500;
+}
+
+/* ==================================================
+   10. BOTÃO DE CONTATO
    ================================================== */
 .link {
   display: inline-block;
@@ -481,7 +548,7 @@ figcaption {
 }
 
 /* ==================================================
-   10. TELAS GRANDES DE COMPUTADOR
+   11. TELAS GRANDES DE COMPUTADOR
    ================================================== */
 /* A partir de 1400px: letra cresce aos poucos com a tela */
 @media (min-width: 1400px) {
@@ -509,7 +576,7 @@ figcaption {
 }
 
 /* ==================================================
-   11. DESENHOS DOS PROJETOS
+   12. DESENHOS DOS PROJETOS
    l = linha, e = equipamento, d = cheio, a = falha, v = valor, g = letra grande.
    ================================================== */
 .l,
@@ -549,10 +616,15 @@ main svg text.g {
 }
 
 /* ==================================================
-   12. TELAS PEQUENAS E CELULAR
+   13. TELAS PEQUENAS E CELULAR
    ================================================== */
 /* Até 1080px: cartões em duas colunas */
 @media (max-width: 1080px) {
+  /* Ferramentas em 3 colunas */
+  .grupo {
+    --colunas: 3;
+    grid-column: 1 / -1;
+  }
   .rede {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     row-gap: 22px;
@@ -569,6 +641,10 @@ main svg text.g {
 
 /* Até 760px: celular */
 @media (max-width: 760px) {
+  /* Ferramentas em 2 colunas */
+  .grupo {
+    --colunas: 2;
+  }
   .app {
     display: block;
   }
