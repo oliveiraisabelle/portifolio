@@ -469,28 +469,20 @@ figcaption {
    9. ÍCONES DAS FERRAMENTAS
    Nome em cima, ícone embaixo.
    ================================================== */
-/* Cinco colunas: CLP usa as 5, supervisório usa 3 e equipamentos usa 2 */
+/* Cada grupo ocupa uma faixa, um embaixo do outro */
 .grupos {
   margin-top: 28px;
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 34px 20px;
 }
-.grupo {
-  --colunas: 5;
-  grid-column: span var(--colunas);
+.grupo + .grupo {
+  margin-top: 34px;
 }
-.grupo-3 {
-  --colunas: 3;
-}
-.grupo-2 {
-  --colunas: 2;
-}
+
+/* Cinco quadros por faixa. Mude o 5 para ter mais ou menos por linha. */
 .programas {
   list-style: none;
   margin-top: 14px;
   display: grid;
-  grid-template-columns: repeat(var(--colunas), minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 20px;
 }
 .programas li {
@@ -621,9 +613,8 @@ main svg text.g {
 /* Até 1080px: cartões em duas colunas */
 @media (max-width: 1080px) {
   /* Ferramentas em 3 colunas */
-  .grupo {
-    --colunas: 3;
-    grid-column: 1 / -1;
+  .programas {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .rede {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -642,8 +633,8 @@ main svg text.g {
 /* Até 760px: celular */
 @media (max-width: 760px) {
   /* Ferramentas em 2 colunas */
-  .grupo {
-    --colunas: 2;
+  .programas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .app {
     display: block;
